@@ -44,4 +44,30 @@ Fans can use this to:
                     Understand Taylor’s emotional journey across the eras, 
                     Appreciate the depth and diversity of her songwriting**
 
+## Repository contents
 
+- `taylor_sentiment_analysis.ipynb` - the analysis notebook. It loads `songs.csv`, cleans the `Lyrics` text, scores each song with TextBlob, and charts average polarity and subjectivity by album.
+- `songs.csv` - one row per song, with `Title`, `Album`, and full `Lyrics` columns. This is the file the notebook reads.
+- `lyrics.csv` - a line-level version of the lyrics, with `Song`, `Album`, `Lyric`, `Previous Lyric`, `Next Lyric`, and `Multiplicity` columns. The notebook does not read this file; it is kept for line-level work.
+- `DATA_DICTIONARY.md` - column definitions for both CSV files.
+- `requirements.txt` - Python packages imported by the notebook.
+
+## Method
+
+1. Load `songs.csv` with pandas and strip whitespace from the `Lyrics` column, dropping rows with missing lyrics.
+2. Score each song's lyrics with TextBlob, producing a polarity score (-1 to +1) and a subjectivity score (0 to 1).
+3. Group by `Album` and average the two scores, then rank albums by polarity.
+4. Visualize the album-level results with matplotlib, seaborn, and plotly charts.
+
+## Running the notebook
+
+Install the dependencies, then open the notebook from the repository root so the relative `songs.csv` path resolves:
+
+```bash
+pip install -r requirements.txt
+jupyter notebook taylor_sentiment_analysis.ipynb
+```
+
+## Caveat
+
+The dataset includes every song credited in the source data, so some `Album` values are soundtracks or other collections (for example, Hannah Montana: The Movie and Fifty Shades Darker) rather than standalone Taylor Swift albums. Album-level averages for those entries should be read with that in mind.
